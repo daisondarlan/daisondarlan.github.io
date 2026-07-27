@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-07-20'
+  last_updated: '2026-07-27'
 papers:
   h_TVJTIAAAAJ:2osOgNQ5qMEC:
     citations: 2
@@ -34,7 +34,7 @@ papers:
     title: 'AURA-Net: Adaptive Uncertainty-Weighted Ranking and Attention-Driven Network for Generalized Colon Polyp Segmentation'
     year: '2025'
   h_TVJTIAAAAJ:W7OEmFMy1HYC:
-    citations: 12
+    citations: 13
     title: SmartBerry for AI-based growth stage classification and precision nutrition management in strawberry cultivation
     year: '2025'
   h_TVJTIAAAAJ:WF5omc3nYNoC:
