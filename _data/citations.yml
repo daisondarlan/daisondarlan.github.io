@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-07-27'
+  last_updated: '2026-08-19'
 papers:
   h_TVJTIAAAAJ:2osOgNQ5qMEC:
     citations: 2
@@ -34,7 +34,7 @@ papers:
     title: 'AURA-Net: Adaptive Uncertainty-Weighted Ranking and Attention-Driven Network for Generalized Colon Polyp Segmentation'
     year: '2025'
   h_TVJTIAAAAJ:W7OEmFMy1HYC:
-    citations: 13
+    citations: 14
     title: SmartBerry for AI-based growth stage classification and precision nutrition management in strawberry cultivation
     year: '2025'
   h_TVJTIAAAAJ:WF5omc3nYNoC:
@@ -46,11 +46,11 @@ papers:
     title: EEG-Based Emotion Classification Through Multi-Objective Hyperparameter Search
     year: '2024'
   h_TVJTIAAAAJ:YsMSGLbcyi4C:
-    citations: 23
+    citations: 25
     title: A multi-objective benchmark for UAV path planning with baseline results
     year: '2025'
   h_TVJTIAAAAJ:_FxGoFyzp5QC:
-    citations: 2
+    citations: 3
     title: Multi-Objective Optimization of Large Language Model Summaries for Clinical Text Narratives
     year: '2026'
   h_TVJTIAAAAJ:d1gkVwhDpl0C:
@@ -66,7 +66,7 @@ papers:
     title: 'A3FUS-Net: Towards automated Renal Cell Carcinoma grading system via advanced adaptive attention mechanism aided deep learning fusion'
     year: '2026'
   h_TVJTIAAAAJ:qjMakFHDy7sC:
-    citations: 12
+    citations: 13
     title: 'Deep reinforcement learning as multiobjective optimization benchmarks: Problem formulation and performance assessment'
     year: '2024'
   h_TVJTIAAAAJ:roLk4NBRz8UC:
