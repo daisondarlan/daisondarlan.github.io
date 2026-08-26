@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-08-19'
+  last_updated: '2026-08-26'
 papers:
   h_TVJTIAAAAJ:2osOgNQ5qMEC:
     citations: 2
@@ -38,7 +38,7 @@ papers:
     title: SmartBerry for AI-based growth stage classification and precision nutrition management in strawberry cultivation
     year: '2025'
   h_TVJTIAAAAJ:WF5omc3nYNoC:
-    citations: 2
+    citations: 3
     title: Evolutionary algorithm with domain-specific operators for UAV path planning
     year: '2026'
   h_TVJTIAAAAJ:Y0pCki6q_DkC:
@@ -50,7 +50,7 @@ papers:
     title: A multi-objective benchmark for UAV path planning with baseline results
     year: '2025'
   h_TVJTIAAAAJ:_FxGoFyzp5QC:
-    citations: 3
+    citations: 4
     title: Multi-Objective Optimization of Large Language Model Summaries for Clinical Text Narratives
     year: '2026'
   h_TVJTIAAAAJ:d1gkVwhDpl0C:
