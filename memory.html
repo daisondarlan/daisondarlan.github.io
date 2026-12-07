@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What you're looking at, Daison Darlan</title>
+    <meta
+      name="description"
+      content="A plain-language guide to the live neural network on Daison Darlan's homepage: a ring attractor holding memories of directions, and what happens when you push it."
+    />
+    <link rel="canonical" href="https://daisondarlan.github.io/memory.html" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <style>
+      .g-groove { fill: none; stroke: var(--paper-2); stroke-width: 18; }
+      .g-ring { fill: none; stroke: var(--rule); stroke-width: 1.2; }
+      .g-dot { fill: var(--sun); }
+      .g-ghost { fill: none; stroke: var(--haze); stroke-width: 1.5; stroke-dasharray: 3 3; }
+      .g-centre { fill: var(--haze); }
+      .g-push { fill: none; stroke: var(--ink); stroke-width: 2; }
+      .g-back { fill: none; stroke: var(--sun); stroke-width: 2; stroke-dasharray: 5 4; }
+      .g-head { fill: var(--ink); }
+      .g-head-sun { fill: var(--sun); }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header scrolled">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="./">Daison Darlan</a>
+        <nav aria-label="Site">
+          <ul class="nav-list">
+            <li><a href="./">Home</a></li>
+            <li><a href="./#research">Research</a></li>
+            <li><a href="./#publications">Publications</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="explainer wrap">
+      <div class="prose">
+        <p class="back"><a href="./">Back to the homepage</a></p>
+        <h1>What you're looking at</h1>
+        <p class="lead">
+          The animation at the top of my homepage is a small artificial neural network holding memories. It is not a recording or a drawing. The
+          network runs live in your browser, and the dots move because its activity moves.
+        </p>
+
+        <h2>The task</h2>
+        <p>
+          The network is shown a direction, like the hand of a clock, for a moment. Then the direction disappears, and the network has to keep it
+          in mind. This is working memory: what you use to remember which way someone pointed after they have lowered their arm, or where a sound
+          came from a second after it stopped.
+        </p>
+
+        <h2>Each dot is one try</h2>
+        <p>
+          About 150 copies of this task (90 on a phone) run side by side, each shown its own direction. The colour of a dot is the direction it was shown. The
+          colour wheel in the corner of the animation is the key: dots of the same colour were shown the same direction.
+        </p>
+
+        <h2>Where a dot sits is what the network remembers</h2>
+        <p>
+          The network has 64 neurons, too many to draw one by one. So the page compresses the activity of all 64 into two numbers, which gives each
+          try a position on the screen. A silent network sits at the centre. A network holding a memory sits on the ring: the angle tells you the
+          direction it remembers, and the distance from the centre tells you how strongly it holds it.
+        </p>
+        <p>
+          A good memory is a dot whose colour matches its place on the ring. When a new try starts, you can watch its dot leave the centre as the
+          direction is shown, swing out past the ring, and settle back onto it once the direction is gone.
+        </p>
+
+        <h2>Why a ring?</h2>
+        <p>
+          Each neuron in the network prefers one direction. Neurons with similar preferences excite each other, and every neuron weakly inhibits
+          the rest. Once the direction has been shown, a patch of active neurons keeps itself going, and the position of that patch is the memory.
+          Because directions wrap around, all the memories the network can hold form a ring. Networks built this way are called ring attractors.
+          They are a standard model of how brains keep track of directions, such as the way an animal's head is facing.
+        </p>
+
+        <h2>An everyday picture: a marble in a circular groove</h2>
+        <p>
+          Think of each memory as a marble resting in a ring-shaped groove. The groove holds the marble firmly at the right distance from the
+          centre, but it has no preference for where along the groove the marble sits. That one property explains the three buttons under the
+          animation.
+        </p>
+      </div>
+
+      <div class="groove">
+        <figure>
+          <svg viewBox="0 0 200 200" role="img" aria-label="A dot on a ring, pushed a little toward the centre, returns to the same place.">
+            <defs>
+              <marker id="h1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="g-head" d="M0 0L10 5L0 10z" /></marker>
+              <marker id="h1s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="g-head-sun" d="M0 0L10 5L0 10z" /></marker>
+            </defs>
+            <circle class="g-groove" cx="100" cy="100" r="70" />
+            <circle class="g-ring" cx="100" cy="100" r="70" />
+            <circle class="g-centre" cx="100" cy="100" r="3" />
+            <path class="g-push" d="M92 34 L92 60" marker-end="url(#h1)" />
+            <path class="g-back" d="M108 62 L108 38" marker-end="url(#h1s)" />
+            <circle class="g-dot" cx="100" cy="30" r="7" />
+          </svg>
+          <figcaption><strong>Small push off the ring</strong>The marble rolls back to where it was. The memory is kept.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 200 200" role="img" aria-label="A dot on a ring, pushed hard toward the centre, falls silent at the centre.">
+            <defs>
+              <marker id="h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="g-head" d="M0 0L10 5L0 10z" /></marker>
+            </defs>
+            <circle class="g-groove" cx="100" cy="100" r="70" />
+            <circle class="g-ring" cx="100" cy="100" r="70" />
+            <circle class="g-ghost" cx="100" cy="30" r="7" />
+            <path class="g-push" d="M100 40 L100 88" marker-end="url(#h2)" />
+            <circle class="g-ghost" cx="100" cy="100" r="7" />
+            <circle class="g-centre" cx="100" cy="100" r="3" />
+          </svg>
+          <figcaption><strong>Large push off the ring</strong>The marble jumps out. Activity falls silent and the memory is lost.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 200 200" role="img" aria-label="A dot pushed along the ring stays where it lands.">
+            <defs>
+              <marker id="h3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="g-head" d="M0 0L10 5L0 10z" /></marker>
+            </defs>
+            <circle class="g-groove" cx="100" cy="100" r="70" />
+            <circle class="g-ring" cx="100" cy="100" r="70" />
+            <circle class="g-centre" cx="100" cy="100" r="3" />
+            <circle class="g-ghost" cx="100" cy="30" r="7" />
+            <path class="g-push" d="M110 31 A70 70 0 0 1 143 47" marker-end="url(#h3)" />
+            <circle class="g-dot" cx="149.5" cy="50.5" r="7" />
+          </svg>
+          <figcaption><strong>Push along the ring</strong>The marble stays where it lands. The network now holds a different direction, just as firmly.</figcaption>
+        </figure>
+      </div>
+
+      <div class="prose">
+        <p>
+          Each button pushes every try that is currently holding a memory, waits a moment, and then reports what happened: how many memories were
+          kept, and how far the kept ones moved. The push along the ring is the largest of the three, yet it is the only one the network never
+          undoes. If you are using a mouse, you can also push dots yourself. Sweep across the ring and the dots spring back, or fall silent if you push
+          them far enough. Sweep along the ring and you carry their memories with you.
+        </p>
+
+        <h2>Why the memories drift</h2>
+        <p>
+          Watch for a while and you will see the dots wander slowly along the ring, and the average error in the readout creep up as each try gets
+          older. The neurons are noisy, and because the groove has no preferred spot, small random nudges along it are never corrected. People show
+          something similar: memory for a direction becomes less precise the longer it has to be held, and drift of this kind is one proposed
+          explanation.
+        </p>
+
+        <h2>Why this matters to my research</h2>
+        <p>
+          I study which parts of a neural population a memory actually depends on. Some of the information you can read out of a network's activity
+          is what the network uses to behave. Some of it is just along for the ride. The three pushes are a small version of how I tell the two apart:
+          change one thing, keep everything else fixed, and see whether the memory survives. In this network the answer is easy to see. In larger
+          networks trained on harder tasks, it often is not.
+        </p>
+
+        <section class="specialist" aria-labelledby="spec-h">
+          <h2 id="spec-h">For specialists</h2>
+          <ul>
+            <li>
+              Rate network of <em>N</em> = 64 units with preferred angles θ<sub>i</sub> evenly spaced on the circle:
+              τ d<em>r</em><sub>i</sub>/d<em>t</em> = −<em>r</em><sub>i</sub> + <em>f</em>(Σ<sub>j</sub> <em>W</em><sub>ij</sub> <em>r</em><sub>j</sub> + <em>I</em><sub>i</sub>
+              + ξ<sub>i</sub>), with <em>W</em><sub>ij</sub> = (2/<em>N</em>)(<em>J</em><sub>1</sub> cos(θ<sub>i</sub> − θ<sub>j</sub>) − <em>J</em><sub>0</sub>),
+              <em>J</em><sub>0</sub> = 1, <em>J</em><sub>1</sub> = 3, and <em>f</em>(<em>x</em>) = tanh(2[<em>x</em> − 0.1]<sub>+</sub>). Euler integration with
+              step 0.1τ; ξ is Gaussian noise with standard deviation 0.09 added to each unit's input at every step. The threshold keeps the
+              network silent until a cue arrives.
+            </li>
+            <li>
+              Cue: <em>I</em><sub>i</sub> = 0.8 exp(3(cos(θ<sub>i</sub> − θ<sub>cue</sub>) − 1)) for 8τ, starting from near-zero activity. Each try
+              is an independent simulation with its own cue and noise.
+            </li>
+            <li>
+              Projection: each state is drawn at (Σ<sub>i</sub> <em>r</em><sub>i</sub> cos θ<sub>i</sub>, Σ<sub>i</sub> <em>r</em><sub>i</sub> sin θ<sub>i</sub>),
+              scaled so that a typical held memory lies on the unit circle. With cues spread evenly, this plane matches the top two principal
+              components of the delay-period activity (cosines of the principal angles above 0.99; together about two-thirds of the variance).
+              The angle of the point is the population-vector decode.
+            </li>
+            <li>
+              Pushes, applied to every try holding a memory (projected radius at least 0.3): small, activity multiplied by 0.98 per step for 8
+              steps (to about 0.85 of its value); large, 0.93 per step for 10 steps (to about 0.48); along, the activity pattern rotated by 0.23
+              units per step for 30 steps (about 39°). Outcomes are measured 25τ after the push begins. Pointer pushes split the pointer's motion
+              into a radial part, which scales the activity, and a tangential part, which rotates the pattern.
+            </li>
+            <li>
+              Parameters were chosen so that all three outcomes occur and drift is visible within a few seconds. The network is a teaching model,
+              not a fit to any particular brain area. The code is in
+              <a href="https://github.com/daisondarlan/daisondarlan.github.io/blob/master/assets/js/site.js">site.js</a>.
+            </li>
+          </ul>
+        </section>
+
+        <p class="back" style="margin-top: 3rem"><a href="./">Back to the homepage</a></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Daison Darlan</p>
+        <p><a href="./">Home</a></p>
+      </div>
+    </footer>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>

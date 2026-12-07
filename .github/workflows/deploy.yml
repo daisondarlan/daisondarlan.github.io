@@ -31,7 +31,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html 404.html robots.txt sitemap.xml .nojekyll assets data _site/
+          cp -r index.html memory.html 404.html robots.txt sitemap.xml .nojekyll assets data _site/
 
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -273,8 +273,94 @@ p {
   text-decoration-color: var(--sun);
 }
 
-.pareto {
+.memory {
   margin: 0;
+}
+.memory-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  touch-action: pan-y;
+}
+.memory-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.memory-legend {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.wheel {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: conic-gradient(from 90deg, #d98a1c, #c4527a, #2c4a7a, #2b8a86, #d98a1c);
+  -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 6.5px);
+  mask: radial-gradient(circle, transparent 5.5px, #000 6.5px);
+}
+[data-theme="dark"] .wheel {
+  background: conic-gradient(from 90deg, #f0ac45, #e27aa0, #7fa3e0, #4fc1b8, #f0ac45);
+}
+.memory-readout {
+  margin: 0.75rem 0 0;
+  min-height: 1.5em;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.memory-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+.memory-controls button {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.memory-controls button:hover:not(:disabled) {
+  border-color: var(--haze);
+}
+.memory-controls button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.memory figcaption {
+  margin-top: 0.85rem;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+.memory-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.pareto {
+  margin: 1.5rem 0 0;
 }
 .pareto-stage {
   position: relative;
@@ -288,7 +374,7 @@ p {
   height: 100%;
 }
 .pareto figcaption {
-  margin-top: 0.9rem;
+  margin-top: 0.6rem;
   font-family: var(--sans);
   font-size: var(--step--1);
   color: var(--ink-2);
@@ -813,7 +899,7 @@ address {
 
 @media print {
   .site-header,
-  .pareto,
+  .memory-controls,
   .pub-controls,
   .theme-toggle {
     display: none;
@@ -821,5 +907,81 @@ address {
   body {
     background: #fff;
     color: #000;
+  }
+}
+
+/* ---------- Explainer page ---------- */
+
+.explainer {
+  padding-block: clamp(2.5rem, 7vw, 5rem) var(--section);
+}
+.explainer .prose {
+  max-width: 64ch;
+}
+.explainer h1 {
+  font-size: clamp(2.4rem, 6vw, 3.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.explainer .lead {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+.explainer h2 {
+  font-size: var(--step-2);
+  margin: 3rem 0 0.9rem;
+}
+.explainer p,
+.explainer li {
+  font-size: 1.1rem;
+  line-height: 1.72;
+}
+.explainer .back {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+.groove {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0.5rem;
+  max-width: 48rem;
+}
+.groove figure {
+  margin: 0;
+}
+.groove svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.groove figcaption {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  margin-top: 0.4rem;
+}
+.groove figcaption strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+.specialist {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+.specialist li + li {
+  margin-top: 0.5rem;
+}
+.specialist code {
+  font-size: 0.95em;
+}
+@media (max-width: 560px) {
+  .groove {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 18rem;
   }
 }

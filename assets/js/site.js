@@ -56,7 +56,359 @@
     });
   }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Hero: a recurrent network remembering directions ----------
+     64 rate neurons on a ring: tau dr/dt = -r + f(W r + I_cue + noise),
+     W_ij = (2/N)(J1 cos(theta_i - theta_j) - J0), f(x) = tanh(2 [x - 0.1]+).
+     Many trials run in parallel. Each is drawn at its projection onto the population's cosine and sine
+     patterns (for this network, its top two principal components): the angle is the remembered direction,
+     the distance from the centre is how strongly it is held. See memory.html. */
+  (function memory() {
+    var canvas = document.getElementById("memory");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var readout = document.getElementById("memory-readout");
+    var result = document.getElementById("memory-result");
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-push]"));
+
+    var N = 64, J0 = 1, J1 = 3, DT = 0.1, THR = 0.1, GAIN = 2, NOISE = 0.09;
+    var RING = 10.3; // mean projected radius of a held memory with these parameters
+    var CUE_START = 25, CUE_END = 105, CUE_AMP = 0.8;
+    var HELD = 0.3; // a trial holds a memory if its state is at least this far out (fraction of RING)
+    var T = window.innerWidth < 600 ? 90 : 150;
+
+    var th = new Float32Array(N), C = new Float32Array(N), S = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      th[i] = (2 * Math.PI * i) / N;
+      C[i] = Math.cos(th[i]);
+      S[i] = Math.sin(th[i]);
+    }
+    var W = new Float32Array(N * N);
+    for (i = 0; i < N; i++) for (var j = 0; j < N; j++) W[i * N + j] = ((J1 * Math.cos(th[i] - th[j]) - J0) * 2) / N;
+    function f(x) {
+      return x > THR ? Math.tanh((x - THR) * GAIN) : 0;
+    }
+    var spare = null;
+    function randn() {
+      if (spare !== null) {
+        var v = spare;
+        spare = null;
+        return v;
+      }
+      var u = Math.random() || 1e-9, w = Math.random(), m = Math.sqrt(-2 * Math.log(u));
+      spare = m * Math.sin(2 * Math.PI * w);
+      return m * Math.cos(2 * Math.PI * w);
+    }
+
+    var trials = [];
+    function spawn(tr, delay) {
+      for (var i = 0; i < N; i++) tr.r[i] = Math.max(0, 0.03 * randn());
+      tr.cue = Math.random() * 2 * Math.PI;
+      tr.age = -delay;
+      tr.life = 1100 + Math.random() * 900;
+      tr.trail.length = 0;
+      tr.push = null;
+      tr.pre = null;
+      tr.quiet = 0;
+    }
+    for (var k = 0; k < T; k++) {
+      var tr0 = { r: new Float32Array(N), h: new Float32Array(N), trail: [] };
+      spawn(tr0, Math.floor(Math.random() * 700));
+      trials.push(tr0);
+    }
+
+    function project(r) {
+      var x = 0, y = 0;
+      for (var i = 0; i < N; i++) {
+        x += r[i] * C[i];
+        y += r[i] * S[i];
+      }
+      return [x / RING, y / RING];
+    }
+    // move a bump along the ring by s neurons (fractional): an exact rotation of the population pattern
+    function roll(tr, s) {
+      var c = Float32Array.from(tr.r), k = Math.floor(s), u = s - k;
+      for (var i = 0; i < N; i++) tr.r[i] = (1 - u) * c[(((i - k) % N) + N) % N] + u * c[(((i - k - 1) % N) + N) % N];
+    }
+    // move a state by (dx, dy) in the drawn plane: the radial part scales the bump, the tangential part rotates it
+    function nudge(tr, dx, dy) {
+      var p = project(tr.r), rad = Math.hypot(p[0], p[1]);
+      if (rad < 0.2) return;
+      var ux = p[0] / rad, uy = p[1] / rad, radial = dx * ux + dy * uy, tang = -dx * uy + dy * ux;
+      var g = Math.max(0, 1 + radial / rad);
+      for (var i = 0; i < N; i++) tr.r[i] *= g;
+      roll(tr, (tang / rad) * (N / (2 * Math.PI)));
+    }
+
+    function stepTrial(tr) {
+      tr.age++;
+      if (tr.age < 0) return;
+      var cueOn = tr.age >= CUE_START && tr.age < CUE_END;
+      var r = tr.r, h = tr.h, i, j;
+      for (i = 0; i < N; i++) {
+        var sum = 0, row = i * N;
+        for (j = 0; j < N; j++) sum += W[row + j] * r[j];
+        h[i] = sum + (cueOn ? CUE_AMP * Math.exp(3 * (Math.cos(th[i] - tr.cue) - 1)) : 0) + NOISE * randn();
+      }
+      for (i = 0; i < N; i++) r[i] += DT * (-r[i] + f(h[i]));
+      if (tr.push) {
+        if (tr.push.mode === "along") roll(tr, 0.23);
+        else for (i = 0; i < N; i++) r[i] *= tr.push.factor;
+        if (--tr.push.left <= 0) tr.push = null;
+      }
+      // a trial whose memory has gone silent is replaced sooner, so the ring refills
+      if (tr.age > CUE_END + 60 && !tr.push) {
+        var a = 0;
+        for (i = 0; i < N; i++) a += r[i];
+        tr.quiet = a < 0.5 ? tr.quiet + 1 : 0;
+        if (tr.quiet > 200 && !(pending && pending.group.indexOf(tr) !== -1)) tr.life = Math.min(tr.life, tr.age + 80);
+      }
+      if (tr.age > tr.life) spawn(tr, Math.floor(Math.random() * 60));
+    }
+
+    // cyclic colour for the direction shown; lighter anchors in the dark theme
+    var LIGHT = [[217, 138, 28], [196, 82, 122], [44, 74, 122], [43, 138, 134]];
+    var DARK = [[240, 172, 69], [226, 122, 160], [127, 163, 224], [79, 193, 184]];
+    function hue(a, dark) {
+      var A = dark ? DARK : LIGHT;
+      var t = ((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * 4;
+      var i = Math.floor(t) % 4, u = t - Math.floor(t), p = A[i], q = A[(i + 1) % 4];
+      return "rgb(" + Math.round(p[0] + (q[0] - p[0]) * u) + "," + Math.round(p[1] + (q[1] - p[1]) * u) + "," + Math.round(p[2] + (q[2] - p[2]) * u) + ")";
+    }
+
+    var Wd = 0, Hd = 0;
+    function resize() {
+      var b = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      Wd = b.width;
+      Hd = b.height;
+      canvas.width = Math.round(Wd * dpr);
+      canvas.height = Math.round(Hd * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function scale() {
+      return Math.min(Wd, Hd) * 0.29; // leaves room for the overshoot while a cue is on
+    }
+    function draw() {
+      var s = scale(), cx = Wd / 2, cy = Hd / 2, dark = root.getAttribute("data-theme") === "dark";
+      ctx.clearRect(0, 0, Wd, Hd);
+      ctx.strokeStyle = css("--rule");
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s, 0, 2 * Math.PI);
+      ctx.stroke();
+      ctx.fillStyle = css("--haze");
+      ctx.beginPath();
+      ctx.arc(cx, cy, 2.5, 0, 2 * Math.PI);
+      ctx.fill();
+      for (var n = 0; n < trials.length; n++) {
+        var tr = trials[n];
+        if (tr.age < 0 || !tr.trail.length) continue;
+        var alpha = Math.max(0, Math.min(1, tr.age / 30, (tr.life - tr.age) / 80));
+        var col = hue(tr.cue, dark);
+        // trail drawn in three pieces that fade with age, so a trial's recent path reads more strongly than its old one
+        var L = tr.trail.length;
+        if (L > 1) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          for (var piece = 0; piece < 3; piece++) {
+            var from = Math.floor((piece * (L - 1)) / 3), to = Math.floor(((piece + 1) * (L - 1)) / 3);
+            if (to <= from) continue;
+            ctx.globalAlpha = alpha * (dark ? 0.4 : 0.32) * [0.25, 0.55, 1][piece];
+            ctx.beginPath();
+            for (var q = from; q <= to; q++) {
+              var pt = tr.trail[q];
+              if (q > from) ctx.lineTo(cx + pt[0] * s, cy + pt[1] * s);
+              else ctx.moveTo(cx + pt[0] * s, cy + pt[1] * s);
+            }
+            ctx.stroke();
+          }
+        }
+        var p = tr.trail[tr.trail.length - 1];
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(cx + p[0] * s, cy + p[1] * s, 3.2, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // ---- readout ----
+    function holding(tr) {
+      var p = project(tr.r);
+      return Math.hypot(p[0], p[1]) >= HELD;
+    }
+    function stats() {
+      var held = 0, active = 0, err = 0;
+      for (var n = 0; n < trials.length; n++) {
+        var tr = trials[n];
+        if (tr.age < CUE_END + 60) continue;
+        active++;
+        var p = project(tr.r);
+        if (Math.hypot(p[0], p[1]) < HELD) continue;
+        held++;
+        var d = Math.atan2(p[1], p[0]) - tr.cue;
+        err += Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
+      }
+      return { active: active, held: held, err: held ? ((err / held) * 180) / Math.PI : 0 };
+    }
+    var note = "", noteUntil = 0;
+    function updateReadout(now) {
+      if (now < noteUntil) {
+        readout.textContent = note;
+        return;
+      }
+      var st = stats();
+      readout.textContent = st.active
+        ? st.held + " of " + st.active + " trials holding a memory, average error " + Math.round(st.err) + "°."
+        : "Trials starting…";
+    }
+
+    // ---- experiments: push every trial that holds a memory, measure 25 time constants later ----
+    var pending = null;
+    var LABELS = { small: "Small push off the ring", large: "Large push off the ring", along: "Push along the ring" };
+    function setBusy(busy) {
+      buttons.forEach(function (b) {
+        b.disabled = busy;
+      });
+    }
+    function experiment(mode) {
+      if (pending) return;
+      var group = trials.filter(function (tr) {
+        return tr.age > CUE_END + 60 && tr.age < tr.life - 400 && holding(tr);
+      });
+      if (!group.length) {
+        note = "No memories to push yet. New trials are on their way.";
+        noteUntil = performance.now() + 3000;
+        updateReadout(performance.now());
+        return;
+      }
+      group.forEach(function (tr) {
+        var p = project(tr.r);
+        tr.pre = Math.atan2(p[1], p[0]);
+        if (mode === "along") tr.push = { mode: "along", left: 30 }; // 30 x 0.23 neurons = about 39 degrees
+        else if (mode === "small") tr.push = { mode: "off", factor: 0.98, left: 8 }; // activity scaled to 0.85
+        else tr.push = { mode: "off", factor: 0.93, left: 10 }; // activity scaled to 0.48
+      });
+      pending = { group: group, label: LABELS[mode], due: 250 };
+      note = LABELS[mode] + "…";
+      noteUntil = Infinity;
+      setBusy(true);
+      updateReadout(performance.now());
+      if (reduceMotion) {
+        for (var k = 0; k < 260; k++) tick();
+        trimTrails();
+        draw();
+      }
+    }
+    function finishExperiment() {
+      var g = pending.group.filter(function (tr) {
+        return tr.pre !== null;
+      });
+      var kept = 0, shift = 0;
+      g.forEach(function (tr) {
+        var p = project(tr.r);
+        if (Math.hypot(p[0], p[1]) >= HELD) {
+          kept++;
+          var d = Math.atan2(p[1], p[0]) - tr.pre;
+          shift += Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
+        }
+        tr.pre = null;
+      });
+      note =
+        pending.label +
+        ": " +
+        kept +
+        " of " +
+        g.length +
+        " memories kept" +
+        (kept ? ", moved " + Math.round(((shift / kept) * 180) / Math.PI) + "° on average." : ".");
+      noteUntil = performance.now() + 9000;
+      result.textContent = note;
+      pending = null;
+      setBusy(false);
+      updateReadout(performance.now());
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        experiment(b.getAttribute("data-push"));
+      });
+    });
+
+    // ---- mouse and pen push the dots near the pointer; touch is left free to scroll the page ----
+    var last = null;
+    canvas.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      if (last) {
+        var s = scale(), cx = Wd / 2, cy = Hd / 2, dx = (x - last.x) / s, dy = (y - last.y) / s;
+        for (var n = 0; n < trials.length; n++) {
+          var tr = trials[n];
+          var p = tr.trail[tr.trail.length - 1];
+          if (!p || tr.age < CUE_END || tr.push) continue;
+          var d2 = Math.pow(cx + p[0] * s - x, 2) + Math.pow(cy + p[1] * s - y, 2);
+          if (d2 < 2025) nudge(tr, dx * (1 - d2 / 2025), dy * (1 - d2 / 2025));
+        }
+      }
+      last = { x: x, y: y };
+    });
+    canvas.addEventListener("pointerleave", function () {
+      last = null;
+    });
+
+    // ---- loop ----
+    function tick() {
+      for (var n = 0; n < trials.length; n++) {
+        var tr = trials[n];
+        stepTrial(tr);
+        if (tr.age >= 0) {
+          tr.trail.push(project(tr.r));
+          if (tr.trail.length > 75) tr.trail.shift();
+        }
+      }
+      if (pending && --pending.due <= 0) finishExperiment();
+    }
+    function trimTrails() {
+      trials.forEach(function (tr) {
+        tr.trail = tr.trail.slice(-1);
+      });
+    }
+    resize();
+    window.addEventListener("resize", function () {
+      resize();
+      draw();
+    });
+    themeListeners.push(draw);
+
+    var visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+      }).observe(canvas);
+    }
+    var lastRead = 0;
+    function loop(now) {
+      if (visible && !document.hidden) {
+        tick();
+        tick();
+        draw();
+        if (now - lastRead > 400) {
+          updateReadout(now);
+          lastRead = now;
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    if (reduceMotion) {
+      // no animation: settle the network once and draw a still picture
+      for (var t = 0; t < 1000; t++) tick();
+      trimTrails();
+      draw();
+      updateReadout(performance.now());
+    } else requestAnimationFrame(loop);
+  })();
 
   /* ---------- Pareto front animation ----------
      A population of candidate routes, each scored on two objectives to minimise
@@ -272,16 +624,30 @@
     replay.addEventListener("click", run);
     init();
     resize();
-    // start when fonts are ready so axis labels render in the right face
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-      resize();
-      run();
-    });
+    // start the first run when the figure scrolls into view (fonts ready so labels use the right face)
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        resize();
+        run();
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es, obs) {
+        if (es[0].isIntersecting) {
+          obs.disconnect();
+          start();
+        }
+      }, { threshold: 0.4 }).observe(canvas);
+    } else start();
   })();
 
   /* ---------- Publications ---------- */
   (function publications() {
     var list = document.getElementById("pub-list");
+    if (!list) return;
     var count = document.getElementById("pub-count");
     var search = document.getElementById("pub-search");
     var filters = Array.prototype.slice.call(document.querySelectorAll(".filter"));

@@ -90,14 +90,25 @@
           </ul>
         </div>
 
-        <figure class="pareto">
-          <div class="pareto-stage">
-            <canvas id="pareto" role="img" aria-label="Animation of a population of candidate UAV routes converging toward a Pareto front of trade-offs between path length and collision risk."></canvas>
+        <figure class="memory">
+          <div class="memory-stage">
+            <canvas
+              id="memory"
+              role="img"
+              aria-label="A live recurrent neural network remembering directions. Each dot is one trial; dots settle onto a ring, coloured by the direction each trial was shown."
+            ></canvas>
+            <p class="memory-legend"><span class="wheel" aria-hidden="true"></span>direction shown</p>
+          </div>
+          <p class="memory-readout" id="memory-readout"></p>
+          <p class="visually-hidden" id="memory-result" aria-live="polite"></p>
+          <div class="memory-controls" role="group" aria-label="Push the remembered states">
+            <button type="button" data-push="small">Small push off the ring</button>
+            <button type="button" data-push="large">Large push off the ring</button>
+            <button type="button" data-push="along">Push along the ring</button>
           </div>
           <figcaption>
-            <span id="pareto-caption">Candidate drone routes evolving over generations.</span> Amber routes form the Pareto front: none can be shorter
-            without also being riskier.
-            <button type="button" class="text-button" id="pareto-replay">Run the search again</button>
+            A small neural network remembering directions, running live. Each dot is one trial: its colour is the direction it was shown, its place
+            on the ring is the direction it remembers. <a href="memory.html" class="memory-link">What am I looking at?</a>
           </figcaption>
         </figure>
       </section>
@@ -183,6 +194,16 @@
               a recurring testbed. I build reproducible benchmarks, static and dynamic, and search operators that reuse experience and adapt during
               a run.
             </p>
+            <figure class="pareto">
+              <div class="pareto-stage">
+                <canvas id="pareto" role="img" aria-label="Animation of candidate drone routes converging toward a Pareto front of trade-offs between path length and collision risk."></canvas>
+              </div>
+              <figcaption>
+                <span id="pareto-caption">Candidate drone routes evolving over generations.</span> Amber routes form the Pareto front: none can be
+                shorter without also being riskier.
+                <button type="button" class="text-button" id="pareto-replay">Run again</button>
+              </figcaption>
+            </figure>
             <ul class="refs">
               <li><a href="https://doi.org/10.1016/j.eswa.2026.134407">HERMES: experience replay and operator plasticity</a></li>
               <li><a href="https://doi.org/10.1016/j.swevo.2025.101968">A multi-objective benchmark for UAV path planning</a></li>
