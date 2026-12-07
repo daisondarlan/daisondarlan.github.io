@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daison Darlan, AI researcher</title>
+    <meta
+      name="description"
+      content="Daison Darlan is a postdoctoral researcher in Artificial Intelligence at Kyungpook National University, working on multi-objective optimization, reinforcement learning and NeuroAI."
+    />
+    <meta name="author" content="Daison Darlan" />
+    <link rel="canonical" href="https://daisondarlan.github.io/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Daison Darlan" />
+    <meta property="og:description" content="Postdoctoral researcher in AI at Kyungpook National University: multi-objective optimization, reinforcement learning and NeuroAI." />
+    <meta property="og:url" content="https://daisondarlan.github.io/" />
+    <meta property="og:image" content="https://daisondarlan.github.io/assets/img/portrait-square.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/familjen-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>
+      // Apply the saved or system theme before first paint.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Daison Darlan",
+        "jobTitle": "Postdoctoral Researcher",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Kyungpook National University" },
+        "url": "https://daisondarlan.github.io/",
+        "sameAs": [
+          "https://scholar.google.com/citations?user=h_TVJTIAAAAJ",
+          "https://github.com/daisondarlan",
+          "https://www.linkedin.com/in/daison-darlan-585040375"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="#top">Daison Darlan</a>
+        <nav aria-label="Sections">
+          <ul class="nav-list">
+            <li><a href="#research">Research</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#cv">CV</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero wrap" id="top">
+        <div class="hero-text">
+          <h1 class="name">Daison<br />Darlan</h1>
+          <p class="role">
+            Postdoctoral Researcher<br />
+            Department of Artificial Intelligence<br />
+            Kyungpook National University, Daegu
+          </p>
+          <p class="lede">
+            I study how intelligent systems learn to adapt when the world is uncertain, constrained and full of competing priorities.
+          </p>
+          <ul class="links" aria-label="Profiles">
+            <li><a href="https://scholar.google.com/citations?user=h_TVJTIAAAAJ">Google Scholar</a></li>
+            <li><a href="https://github.com/daisondarlan">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/daison-darlan-585040375">LinkedIn</a></li>
+            <li><a href="assets/pdf/Curriculum_Vitae_Daison.pdf">CV (PDF)</a></li>
+            <li><a href="mailto:daisondarlan33@gmail.com">Email</a></li>
+          </ul>
+        </div>
+
+        <figure class="pareto">
+          <div class="pareto-stage">
+            <canvas id="pareto" role="img" aria-label="Animation of a population of candidate UAV routes converging toward a Pareto front of trade-offs between path length and collision risk."></canvas>
+          </div>
+          <figcaption>
+            <span id="pareto-caption">Candidate drone routes evolving over generations.</span> Amber routes form the Pareto front: none can be shorter
+            without also being riskier.
+            <button type="button" class="text-button" id="pareto-replay">Run the search again</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- About -->
+      <section class="about wrap" aria-labelledby="about-h">
+        <div class="portrait">
+          <img src="assets/img/portrait.jpg" width="900" height="1246" alt="Daison Darlan at a hilltop lookout at sunset" loading="lazy" />
+        </div>
+        <div class="prose">
+          <h2 id="about-h">About</h2>
+          <p>
+            I am a postdoctoral researcher in Artificial Intelligence at Kyungpook National University in Daegu, South Korea, where I also completed
+            an integrated MS–PhD. I work on adaptive intelligent systems across optimization, reinforcement learning, computer vision and NeuroAI.
+          </p>
+          <p>
+            Much of my research is driven by a simple question: how do intelligent systems learn to adapt when the world is uncertain, constrained
+            and full of competing priorities? I study this through multi-objective evolutionary optimization, autonomous planning and biologically
+            inspired models of learning, memory and regulation.
+          </p>
+          <p>
+            More broadly, I am interested in the space between artificial and natural intelligence: what biological systems can teach us about
+            building better machines, and what artificial systems can reveal about learning, behaviour and perhaps even ourselves.
+          </p>
+          <p>
+            Outside the lab, I enjoy quiet places, good conversations and the occasional attempt to convince myself that walking by a lake counts as
+            productive thinking. Feel free to reach out about research, collaboration or interesting ideas.
+          </p>
+        </div>
+      </section>
+
+      <!-- Research -->
+      <section class="research wrap" id="research" aria-labelledby="research-h">
+        <h2 id="research-h">Research</h2>
+        <div class="themes">
+          <article class="theme">
+            <h3>Search under competing objectives</h3>
+            <p>
+              Evolutionary and reinforcement-learning methods for problems where objectives conflict and constraints bind. I build benchmarks and
+              domain-aware search operators, with UAV path planning as a recurring testbed.
+            </p>
+            <ul class="refs">
+              <li><a href="https://doi.org/10.1016/j.swevo.2025.101968">A multi-objective benchmark for UAV path planning</a></li>
+              <li><a href="https://doi.org/10.1016/j.swevo.2025.102267">Evolutionary algorithm with domain-specific operators</a></li>
+              <li><a href="https://doi.org/10.1016/j.swevo.2024.101692">Deep RL as multi-objective benchmarks</a></li>
+            </ul>
+          </article>
+          <article class="theme">
+            <h3>Learning from biological intelligence</h3>
+            <p>
+              What regulation, memory reuse and representation in biological learning can teach artificial systems, and how artificial models can
+              in turn serve as tools for studying the brain, from fMRI decoding to brain-guided reinforcement learning.
+            </p>
+            <ul class="refs">
+              <li><a href="https://github.com/daisondarlan/HCP-fMRI-Domain-Adversarial-Classification">Domain-adversarial decoding of HCP fMRI</a></li>
+              <li><a href="#projects">Powerful Brain project</a></li>
+              <li><a href="https://doi.org/10.1007/978-981-96-0451-7_28">EEG emotion classification</a></li>
+            </ul>
+          </article>
+          <article class="theme">
+            <h3>Intelligent systems in practice</h3>
+            <p>
+              Applied work where adaptivity matters: game-based rehabilitation, medical imaging, smart agriculture, accessible public kiosks and
+              safety testing for autonomous vehicles.
+            </p>
+            <ul class="refs">
+              <li><a href="https://doi.org/10.1038/s41598-026-42693-8">Hand exercise recognition for rehabilitation</a></li>
+              <li><a href="https://doi.org/10.1038/s41598-025-97168-z">SmartBerry growth-stage classification</a></li>
+              <li><a href="https://doi.org/10.1007/978-981-95-7084-3_2">AURA-Net polyp segmentation</a></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="publications wrap" id="publications" aria-labelledby="pubs-h">
+        <div class="section-head">
+          <h2 id="pubs-h">Publications</h2>
+          <p class="section-note">
+            Full and current list on <a href="https://scholar.google.com/citations?user=h_TVJTIAAAAJ">Google Scholar</a>.
+            <span id="cite-note"></span>
+          </p>
+        </div>
+
+        <div class="pub-controls">
+          <div class="filters" role="group" aria-label="Filter publications">
+            <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="first">First author</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="optimization">Optimization</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="health">Health</button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="perception">Perception &amp; interaction</button>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Search publications</span>
+            <input type="search" id="pub-search" placeholder="Search titles, venues, co-authors" autocomplete="off" />
+          </label>
+        </div>
+        <p class="pub-count" id="pub-count" aria-live="polite"></p>
+        <div id="pub-list" class="pub-list">
+          <noscript><p>Publications are listed on <a href="https://scholar.google.com/citations?user=h_TVJTIAAAAJ">Google Scholar</a>.</p></noscript>
+        </div>
+        <p class="footnote" id="cofirst-note" hidden>* Equal contribution.</p>
+      </section>
+
+      <!-- Projects -->
+      <section class="projects wrap" id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Funded research</h2>
+        <ol class="timeline">
+          <li>
+            <p class="when">2026</p>
+            <div>
+              <h3>Ethical Stress Testing and Retrofit (E-STAR) for Autonomous Vehicles</h3>
+              <p class="meta">Researcher, National Research Foundation of Korea</p>
+              <p>
+                Testing autonomous vehicles in rare, uncertain and safety-critical driving scenarios. Co-developed the funded proposal and a framework
+                that combines counterfactual scenario generation with evolutionary optimization to expose decision-making failures under real-world
+                distribution shift.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2025–26</p>
+            <div>
+              <h3>Powerful Brain Project</h3>
+              <p class="meta">Researcher, MSIT, Daegu Digital Innovation Promotion Agency and NIA</p>
+              <p>
+                How brain-derived feedback can inform computational models of reasoning and decision-making. Developed biologically guided
+                reinforcement learning and post-training ideas for more adaptable, aligned and efficient large language models.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2025</p>
+            <div>
+              <h3>Domain-adversarial networks for HCP face/shape classification</h3>
+              <p class="meta">Researcher, NRF Core Research Institute Basic Science Program</p>
+              <p>
+                A lightweight domain-adaptive model that aligns subject-specific fMRI features while keeping task-relevant information, reaching
+                96.62% test accuracy at far lower cost than 3-D CNN and Transformer baselines.
+                <a href="https://github.com/daisondarlan/HCP-fMRI-Domain-Adversarial-Classification">Code</a>
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2023–24</p>
+            <div>
+              <h3>Inclusive unmanned kiosk for document issuance</h3>
+              <p class="meta">Researcher, IITP and MSIT</p>
+              <p>
+                Lightweight gaze, gesture, speech and demographic-analysis modules that make public-service kiosks accessible on low-resource hardware.
+                Led to technology transfer, patent claims, KAIC certification and journal publications.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2023</p>
+            <div>
+              <h3>AI-based strawberry growth-stage recognition and cloud control</h3>
+              <p class="meta">Researcher, Digital Innovation Hub and NIA</p>
+              <p>
+                A growth-stage dataset for smart greenhouses and benchmarks of deep learning models across seven developmental stages, supporting
+                stage-aware nutrient management.
+              </p>
+            </div>
+          </li>
+          <li>
+            <p class="when">2023</p>
+            <div>
+              <h3>Real-time warning system for traffic accident prevention</h3>
+              <p class="meta">Researcher, Daegu Techno Park</p>
+              <p>
+                Semi-supervised vehicle tracking and re-identification for CCTV networks, trained on synthetic data to reduce annotation effort.
+                Supported technology transfer and a patent.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="subhead">Code</h3>
+        <ul class="repos">
+          <li>
+            <a href="https://github.com/daisondarlan/UAV-Path-Planning-Benchmark">UAV Path Planning Benchmark</a>
+            <p>Multi-objective UAV path-planning problems with synthetic environments and evolutionary baselines. MATLAB.</p>
+          </li>
+          <li>
+            <a href="https://github.com/daisondarlan/Heuristic-Driven-Evolutionary-UAV-Path-Planning">Heuristic-driven evolutionary UAV path planning</a>
+            <p>A domain-specific evolutionary algorithm for multi-objective UAV routes. MATLAB.</p>
+          </li>
+          <li>
+            <a href="https://github.com/daisondarlan/RLXBench">RLXBench</a>
+            <p>Benchmarking and experiment code for reinforcement-learning research.</p>
+          </li>
+          <li>
+            <a href="https://github.com/daisondarlan/Lightweight-Webcam-Eye-Tracking">Lightweight webcam eye tracking</a>
+            <p>Eye tracking from a plain webcam using dense facial landmarks, lightweight regressors and fast calibration.</p>
+          </li>
+          <li>
+            <a href="https://github.com/daisondarlan/HCP-fMRI-Domain-Adversarial-Classification">HCP fMRI domain-adversarial classification</a>
+            <p>Domain-adversarial neural networks for face-versus-shape decoding on HCP fMRI. PyTorch.</p>
+          </li>
+          <li>
+            <a href="https://github.com/daisondarlan/Preprocessor-for-Computational-Fluid-Dynamics">Preprocessor for computational fluid dynamics</a>
+            <p>Preprocessing utilities for CFD simulation setup.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- CV -->
+      <section class="cv wrap" id="cv" aria-labelledby="cv-h">
+        <div class="section-head">
+          <h2 id="cv-h">CV</h2>
+          <p class="section-note"><a class="button" href="assets/pdf/Curriculum_Vitae_Daison.pdf">Download full CV (PDF)</a></p>
+        </div>
+        <div class="cv-grid">
+          <div class="cv-block">
+            <h3>Positions</h3>
+            <dl>
+              <dt>2026–</dt>
+              <dd><strong>Postdoctoral Researcher</strong>, Department of Artificial Intelligence, Kyungpook National University</dd>
+              <dt>2022–26</dt>
+              <dd>
+                <strong>PhD Research Fellow</strong>, Evolutionary Computation and Intelligent Systems Lab, Kyungpook National University. Supervisor:
+                Prof. Rammohan Mallipeddi
+              </dd>
+            </dl>
+          </div>
+          <div class="cv-block">
+            <h3>Education</h3>
+            <dl>
+              <dt>2022–26</dt>
+              <dd><strong>Integrated MS–PhD, Artificial Intelligence</strong>, Kyungpook National University, Daegu. GPA 4.18/4.3</dd>
+              <dt>2017–21</dt>
+              <dd><strong>B.Tech., Aerospace Engineering</strong>, Amity University, India. GPA 8.80/10</dd>
+            </dl>
+          </div>
+          <div class="cv-block">
+            <h3>Fellowships and awards</h3>
+            <dl>
+              <dt>2025</dt>
+              <dd>G-KNU Academic Scholarship, full tuition, Kyungpook National University</dd>
+              <dt>2022–24</dt>
+              <dd>KINGS Academic Scholarship, full tuition, Kyungpook National University</dd>
+              <dt>2022–23</dt>
+              <dd>Brain Korea 21 Fellowship, National Research Foundation of Korea</dd>
+              <dt>2017–19</dt>
+              <dd>Academic scholarships, Amity University</dd>
+            </dl>
+          </div>
+          <div class="cv-block">
+            <h3>Teaching</h3>
+            <dl>
+              <dt>Fall 2025</dt>
+              <dd>Deep Learning, graduate teaching assistant</dd>
+              <dt>Spring 2024</dt>
+              <dd>Reinforcement Learning 101, graduate teaching assistant</dd>
+              <dt>Fall 2023</dt>
+              <dd>Mathematics for AI 102, graduate teaching assistant</dd>
+              <dt>Spring 2023</dt>
+              <dd>Mathematics for AI 101, graduate teaching assistant</dd>
+            </dl>
+          </div>
+          <div class="cv-block">
+            <h3>Patent</h3>
+            <dl>
+              <dt>2023</dt>
+              <dd>Anomalous vehicle detection and alerting system using a CCTV camera network. Korea, No. C-2023-051898</dd>
+            </dl>
+          </div>
+          <div class="cv-block">
+            <h3>Mentoring</h3>
+            <p>
+              Mentored junior collaborators in research coding, experimental design and manuscript preparation, and supported undergraduate and
+              graduate students in core AI courses.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="contact wrap" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <p class="contact-lead">I'm glad to hear about research collaborations, talks and interesting problems.</p>
+            <a class="email" href="mailto:daisondarlan33@gmail.com">daisondarlan33@gmail.com</a>
+          </div>
+          <address>
+            Department of Artificial Intelligence<br />
+            Kyungpook National University<br />
+            80 Daehak-ro, Buk-gu, Daegu 41566<br />
+            South Korea
+          </address>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Daison Darlan</p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>
