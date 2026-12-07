@@ -1,5 +1,28 @@
 [
   {
+    "key": "darlan2027hermes",
+    "type": "journal",
+    "title": "HERMES: Experience replay and operator plasticity in evolutionary UAV path planning",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Adeyinka Adedigba",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Expert Systems with Applications",
+    "volume": "334",
+    "pages": "134407",
+    "year": 2027,
+    "doi": "10.1016/j.eswa.2026.134407",
+    "url": "https://doi.org/10.1016/j.eswa.2026.134407",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
     "key": "darlan2026evolutionary",
     "type": "journal",
     "title": "Evolutionary algorithm with domain-specific operators for UAV path planning",
@@ -346,7 +369,7 @@
       "Daison Darlan",
       "Rammohan Mallipeddi"
     ],
-    "venue": "Lecture Notes on Data Engineering and Communications Technologies",
+    "venue": "International Conference on Computing, Intelligence and Data Analytics (ICCIDA)",
     "volume": "",
     "pages": "383–395",
     "year": 2024,
