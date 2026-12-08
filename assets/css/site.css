@@ -6,19 +6,23 @@
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 200 900; font-display: swap; src: url(../fonts/literata-latin-opsz-italic.woff2) format("woff2-variations"), url(../fonts/literata-latin-opsz-italic.woff2) format("woff2"); }
 
 /* Daison Darlan — personal site
-   Palette taken from golden-hour light over a dusk sky.
-   One accent (sun) is reserved for the Pareto front and for focus. */
+   Plum palette: a deep wine-purple accent on soft neutral whites, orchid on plum-black in dark mode.
+   The accent (--sun) marks the figures' key elements; --cue-1..4 colour the hero's cue directions. */
 
 :root {
-  --paper: #f3f5f8;
-  --paper-2: #e8ecf2;
-  --ink: #18202e;
-  --ink-2: #4a5568;
-  --dusk: #2c4a7a;
-  --haze: #a9b7c9;
-  --rule: #d3dae4;
-  --sun: #d98a1c;
-  --sun-ink: #8a5208; /* sun-family text that passes contrast on paper */
+  --paper: #f8f6f8;
+  --paper-2: #eee9ee;
+  --ink: #1c141b;
+  --ink-2: #5b4e59;
+  --dusk: #7a2a6e; /* links */
+  --haze: #c5b6c3;
+  --rule: #e4dae2;
+  --sun: #8e3a80; /* the accent: Pareto front, active fingers, raster activity */
+  --sun-ink: #7a2a6e; /* accent-coloured text that passes contrast */
+  --cue-1: #8e3a80;
+  --cue-2: #4c4fb8;
+  --cue-3: #1d8c86;
+  --cue-4: #c24e6b;
 
   --sans: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
   --serif: "Literata", Georgia, "Times New Roman", serif;
@@ -37,15 +41,19 @@
 }
 
 [data-theme="dark"] {
-  --paper: #121a29;
-  --paper-2: #1a2436;
-  --ink: #e7ebf1;
-  --ink-2: #a7b2c3;
-  --dusk: #9db8e6;
-  --haze: #4c5b73;
-  --rule: #2a364b;
-  --sun: #f0ac45;
-  --sun-ink: #f3b85e;
+  --paper: #151016;
+  --paper-2: #1f1820;
+  --ink: #f0e9ef;
+  --ink-2: #b5a8b3;
+  --dusk: #e3a3d8; /* links */
+  --haze: #574b56;
+  --rule: #2f2630;
+  --sun: #d98acd; /* the accent: Pareto front, active fingers, raster activity */
+  --sun-ink: #e8b0de; /* accent-coloured text that passes contrast */
+  --cue-1: #d98acd;
+  --cue-2: #9fa3f5;
+  --cue-3: #5cc8be;
+  --cue-4: #f2a0b4;
   color-scheme: dark;
 }
 
@@ -306,12 +314,9 @@ p {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: conic-gradient(from 90deg, #d98a1c, #c4527a, #2c4a7a, #2b8a86, #d98a1c);
+  background: conic-gradient(from 90deg, var(--cue-1), var(--cue-2), var(--cue-3), var(--cue-4), var(--cue-1));
   -webkit-mask: radial-gradient(circle, transparent 5.5px, #000 6.5px);
   mask: radial-gradient(circle, transparent 5.5px, #000 6.5px);
-}
-[data-theme="dark"] .wheel {
-  background: conic-gradient(from 90deg, #f0ac45, #e27aa0, #7fa3e0, #4fc1b8, #f0ac45);
 }
 .memory-readout {
   margin: 0.75rem 0 0;

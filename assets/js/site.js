@@ -168,11 +168,18 @@
       if (tr.age > tr.life) spawn(tr, Math.floor(Math.random() * 60));
     }
 
-    // cyclic colour for the direction shown; lighter anchors in the dark theme
-    var LIGHT = [[217, 138, 28], [196, 82, 122], [44, 74, 122], [43, 138, 134]];
-    var DARK = [[240, 172, 69], [226, 122, 160], [127, 163, 224], [79, 193, 184]];
-    function hue(a, dark) {
-      var A = dark ? DARK : LIGHT;
+    // cyclic colour for the direction shown, from the palette's four cue colours (--cue-1 to --cue-4)
+    var cueKey = "", A = [];
+    function readCues() {
+      var vals = [css("--cue-1"), css("--cue-2"), css("--cue-3"), css("--cue-4")], key = vals.join();
+      if (key === cueKey) return;
+      cueKey = key;
+      A = vals.map(function (c) {
+        c = c.replace("#", "");
+        return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+      });
+    }
+    function hue(a) {
       var t = ((((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI)) * 4;
       var i = Math.floor(t) % 4, u = t - Math.floor(t), p = A[i], q = A[(i + 1) % 4];
       return "rgb(" + Math.round(p[0] + (q[0] - p[0]) * u) + "," + Math.round(p[1] + (q[1] - p[1]) * u) + "," + Math.round(p[2] + (q[2] - p[2]) * u) + ")";
@@ -192,6 +199,7 @@
     }
     function draw() {
       var s = scale(), cx = Wd / 2, cy = Hd / 2, dark = root.getAttribute("data-theme") === "dark";
+      readCues();
       ctx.clearRect(0, 0, Wd, Hd);
       ctx.strokeStyle = css("--rule");
       ctx.lineWidth = 1;
@@ -206,7 +214,7 @@
         var tr = trials[n];
         if (tr.age < 0 || !tr.trail.length) continue;
         var alpha = Math.max(0, Math.min(1, tr.age / 30, (tr.life - tr.age) / 80));
-        var col = hue(tr.cue, dark);
+        var col = hue(tr.cue);
         // trail drawn in three pieces that fade with age, so a trial's recent path reads more strongly than its old one
         var L = tr.trail.length;
         if (L > 1) {
