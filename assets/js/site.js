@@ -410,6 +410,390 @@
     } else requestAnimationFrame(loop);
   })();
 
+  /* ---------- Research figure: activity raster of one ring network ----------
+     Same model and parameters as the hero. One network runs trial after trial:
+     rest, cue at a random direction, then a long delay. Rows are neurons ordered by
+     preferred direction; columns are time, newest on the right. */
+  (function raster() {
+    var canvas = document.getElementById("raster");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var N = 64, J0 = 1, J1 = 3, DT = 0.1, THR = 0.1, GAIN = 2, NOISE = 0.09, CUE_AMP = 0.8;
+    var REST = 60, CUE = 80, DELAY = 560;
+    var COLS = 300, TICKS_PER_COL = 3;
+    var th = new Float32Array(N), W = new Float32Array(N * N), i, j;
+    for (i = 0; i < N; i++) th[i] = (2 * Math.PI * i) / N;
+    for (i = 0; i < N; i++) for (j = 0; j < N; j++) W[i * N + j] = ((J1 * Math.cos(th[i] - th[j]) - J0) * 2) / N;
+    function f(x) {
+      return x > THR ? Math.tanh((x - THR) * GAIN) : 0;
+    }
+    function randn() {
+      var u = Math.random() || 1e-9, v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    var r = new Float32Array(N), h = new Float32Array(N);
+    var phase = "rest", t = 0, cue = Math.random() * 2 * Math.PI;
+    var buf = new Float32Array(COLS * N), cueCol = new Float32Array(COLS).fill(-1), head = 0, sub = 0;
+
+    function step() {
+      var cueOn = phase === "cue";
+      for (var i = 0; i < N; i++) {
+        var sum = 0, row = i * N;
+        for (var j = 0; j < N; j++) sum += W[row + j] * r[j];
+        h[i] = sum + (cueOn ? CUE_AMP * Math.exp(3 * (Math.cos(th[i] - cue) - 1)) : 0) + NOISE * randn();
+      }
+      for (i = 0; i < N; i++) r[i] += DT * (-r[i] + f(h[i]));
+      t++;
+      if (phase === "rest" && t >= REST) {
+        phase = "cue";
+        t = 0;
+        cue = Math.random() * 2 * Math.PI;
+      } else if (phase === "cue" && t >= CUE) {
+        phase = "delay";
+        t = 0;
+      } else if (phase === "delay" && t >= DELAY) {
+        phase = "rest";
+        t = 0;
+        r.fill(0); // the trial ends and the network is reset
+      }
+      if (++sub >= TICKS_PER_COL) {
+        sub = 0;
+        buf.set(r, head * N);
+        cueCol[head] = phase === "cue" ? cue : -1;
+        head = (head + 1) % COLS;
+      }
+    }
+
+    function hex(c) {
+      c = c.replace("#", "");
+      if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+      return [parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16)];
+    }
+    var off = document.createElement("canvas");
+    off.width = COLS;
+    off.height = N;
+    var octx = off.getContext("2d"), img = octx.createImageData(COLS, N);
+    var Wd = 0, Hd = 0;
+    function resize() {
+      var b = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      Wd = b.width;
+      Hd = b.height;
+      canvas.width = Math.round(Wd * dpr);
+      canvas.height = Math.round(Hd * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function draw() {
+      var bg = hex(css("--paper")), hi = hex(css("--sun")), ink = css("--ink"), ink2 = css("--ink-2"), rule = css("--rule");
+      var d = img.data;
+      for (var c = 0; c < COLS; c++) {
+        var src = (head + c) % COLS; // oldest column first
+        for (var i = 0; i < N; i++) {
+          var v = Math.min(1, buf[src * N + i] * 1.15), k = (i * COLS + c) * 4;
+          d[k] = bg[0] + (hi[0] - bg[0]) * v;
+          d[k + 1] = bg[1] + (hi[1] - bg[1]) * v;
+          d[k + 2] = bg[2] + (hi[2] - bg[2]) * v;
+          d[k + 3] = 255;
+        }
+      }
+      octx.putImageData(img, 0, 0);
+      var pad = { l: 22, r: 4, t: 6, b: 26 }, pw = Wd - pad.l - pad.r, ph = Hd - pad.t - pad.b;
+      ctx.clearRect(0, 0, Wd, Hd);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(off, pad.l, pad.t, pw, ph);
+      ctx.strokeStyle = rule;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad.l + 0.5, pad.t + 0.5, pw - 1, ph - 1);
+      // cue ticks: short dark marks at the cued neuron, for every column while the cue is on
+      ctx.fillStyle = ink;
+      for (c = 0; c < COLS; c++) {
+        var a = cueCol[(head + c) % COLS];
+        if (a < 0) continue;
+        var y = pad.t + (a / (2 * Math.PI)) * ph;
+        ctx.fillRect(pad.l + (c / COLS) * pw, y - 1.5, pw / COLS + 0.6, 3);
+      }
+      ctx.fillStyle = ink2;
+      ctx.font = "12px " + css("--sans");
+      ctx.textBaseline = "top";
+      ctx.textAlign = "right";
+      ctx.fillText("now", pad.l + pw, pad.t + ph + 8);
+      ctx.textAlign = "left";
+      ctx.fillText("time", pad.l, pad.t + ph + 8);
+      ctx.save();
+      ctx.translate(pad.l - 8, pad.t + ph);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textBaseline = "bottom";
+      ctx.fillText("64 neurons", 0, 0);
+      ctx.restore();
+    }
+    resize();
+    window.addEventListener("resize", function () {
+      resize();
+      draw();
+    });
+    themeListeners.push(draw);
+    // start part-way into a run, so the window is already full when it first appears
+    for (var w = 0; w < COLS * TICKS_PER_COL; w++) step();
+    var visible = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+      }).observe(canvas);
+    } else visible = true;
+    if (reduceMotion) {
+      draw();
+      return;
+    }
+    (function loop() {
+      if (visible && !document.hidden) {
+        step();
+        step();
+        draw();
+      }
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---------- Research figure: hand skeleton doing rehabilitation finger exercises ----------
+     A schematic hand (palm towards the viewer): wrist, thumb and four fingers with three joints
+     each. Finger flexion is shown by foreshortening: a bent finger folds towards the viewer and
+     back down over the palm. */
+  (function hand() {
+    var canvas = document.getElementById("hand");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    // hand space: wrist at the origin, y up, hand about 1 unit tall
+    var FINGERS = [
+      { name: "index", base: [-0.12, 0.42], angle: -9, len: [0.2, 0.12, 0.09] },
+      { name: "middle", base: [-0.035, 0.445], angle: -2, len: [0.22, 0.14, 0.1] },
+      { name: "ring", base: [0.05, 0.425], angle: 5, len: [0.2, 0.13, 0.09] },
+      { name: "little", base: [0.13, 0.375], angle: 13, len: [0.16, 0.1, 0.08] },
+    ];
+    var THUMB = { base: [-0.12, 0.13], angle: -40, len: [0.15, 0.12, 0.1] };
+    var TURN = (32 * Math.PI) / 180; // the hand is turned a little, so bent fingers show their curl
+    var FIST_THUMB_TIP = [-0.03, 0.36, 0.2];
+
+    function pose(flex, spread, thumbTarget, thumbAmt, label, active) {
+      return { flex: flex, spread: spread, thumbTarget: thumbTarget, thumbAmt: thumbAmt, label: label, active: active || [] };
+    }
+    var OPEN = pose([0, 0, 0, 0], 0, null, 0, "Open hand");
+    function touch(k, name) {
+      var fl = [0.08, 0.08, 0.08, 0.08];
+      fl[k] = 0.45;
+      return pose(fl, 0, k, 1, "Thumb to " + name + " finger", ["thumb", FINGERS[k].name]);
+    }
+    // keyframes: pose, seconds to move into it, seconds to hold it
+    var SEQ = [
+      [OPEN, 0.7, 0.8],
+      [pose([0.85, 0.88, 0.88, 0.85], 0, "fist", 1, "Fist", ["index", "middle", "ring", "little", "thumb"]), 0.8, 0.9],
+      [OPEN, 0.7, 0.4],
+      [pose([0, 0, 0, 0], 1, null, 0.25, "Finger spread", ["index", "middle", "ring", "little"]), 0.7, 0.9],
+      [OPEN, 0.6, 0.4],
+      [touch(0, "index"), 0.6, 0.5],
+      [OPEN, 0.45, 0.1],
+      [touch(1, "middle"), 0.55, 0.5],
+      [OPEN, 0.45, 0.1],
+      [touch(2, "ring"), 0.55, 0.5],
+      [OPEN, 0.45, 0.1],
+      [touch(3, "little"), 0.6, 0.5],
+    ];
+    function ease(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+    function lerp(a, b, u) {
+      return a + (b - a) * u;
+    }
+    function lerp2(a, b, u) {
+      return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+    }
+
+    // joints of one finger, with a depth value (towards the viewer) for each
+    function finger(F, flex, spread) {
+      var a = ((F.angle * (1 + 1.8 * spread)) * Math.PI) / 180, dx = Math.sin(a), dy = Math.cos(a);
+      var bend = [90 * flex, 100 * flex, 70 * flex], cum = 0, p = F.base.slice(), z = 0, pts = [[p[0], p[1], 0]];
+      for (var k = 0; k < 3; k++) {
+        cum += (bend[k] * Math.PI) / 180;
+        var along = F.len[k] * Math.cos(cum);
+        z += F.len[k] * Math.sin(cum);
+        p = [p[0] + dx * along, p[1] + dy * along];
+        pts.push([p[0], p[1], z]);
+      }
+      return pts;
+    }
+    function thumb(target, amt, fingerTips, spread) {
+      var a = ((THUMB.angle * (1 + 0.35 * spread)) * Math.PI) / 180, dx = Math.sin(a), dy = Math.cos(a);
+      var p = THUMB.base.slice(), rest = [[p[0], p[1], 0]];
+      for (var k = 0; k < 3; k++) {
+        var bendk = k ? 0.14 : 0; // a slight natural curve
+        var ca = a + bendk, l = THUMB.len[k];
+        p = [p[0] + Math.sin(ca) * l, p[1] + Math.cos(ca) * l];
+        rest.push([p[0], p[1], 0]);
+        a = ca;
+      }
+      if (target === null || amt <= 0) return rest;
+      // the goal carries its depth, so thumb and fingertip meet in the turned view too
+      var goal = target === "fist" ? FIST_THUMB_TIP : fingerTips[target];
+      var tip = lerp2([rest[3][0], rest[3][1]], goal, amt), tipZ = (goal[2] || 0) * amt;
+      var b = rest[0];
+      // middle joints follow a gentle arc from the base to the moved tip
+      var vx = tip[0] - b[0], vy = tip[1] - b[1], nx = -vy, ny = vx;
+      function along(t, bow) {
+        return [b[0] + vx * t + nx * bow, b[1] + vy * t + ny * bow];
+      }
+      var m1 = lerp2([rest[1][0], rest[1][1]], along(0.42, -0.12), amt);
+      var m2 = lerp2([rest[2][0], rest[2][1]], along(0.74, -0.1), amt);
+      return [rest[0], [m1[0], m1[1], tipZ * 0.45], [m2[0], m2[1], tipZ * 0.8], [tip[0], tip[1], tipZ]];
+    }
+
+    var Wd = 0, Hd = 0;
+    function resize() {
+      var b = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      Wd = b.width;
+      Hd = b.height;
+      canvas.width = Math.round(Wd * dpr);
+      canvas.height = Math.round(Hd * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function blend(A, B, u) {
+      var tgt = B.thumbTarget !== null && B.thumbAmt > 0 ? B.thumbTarget : A.thumbTarget;
+      return {
+        flex: A.flex.map(function (v, k) {
+          return lerp(v, B.flex[k], u);
+        }),
+        spread: lerp(A.spread, B.spread, u),
+        // the thumb heads for the incoming pose's goal; whichever pose does not use that goal counts as zero
+        thumbTarget: tgt,
+        thumbAmt: lerp(A.thumbTarget === tgt ? A.thumbAmt : 0, B.thumbTarget === tgt ? B.thumbAmt : 0, u),
+        label: u > 0.5 ? B.label : A.label,
+        active: u > 0.5 ? B.active : A.active,
+      };
+    }
+    function drawPose(P) {
+      var S = Hd * 0.8, ox = Wd * 0.47, oy = Hd * 0.94;
+      var X = function (q) {
+        return ox + (q[0] * Math.cos(TURN) + (q[2] || 0) * Math.sin(TURN)) * S;
+      };
+      var Y = function (q) {
+        return oy - q[1] * S;
+      };
+      var fingers = FINGERS.map(function (F, k) {
+        return finger(F, P.flex[k], P.spread);
+      });
+      var tips = fingers.map(function (pts) {
+        return pts[3];
+      });
+      var th = thumb(P.thumbTarget, P.thumbAmt, tips, P.spread);
+      var ink2 = css("--ink-2"), haze = css("--haze"), sun = css("--sun"), rule = css("--rule");
+      ctx.clearRect(0, 0, Wd, Hd);
+      // palm outline
+      var wrist = [0, 0];
+      var palm = [[-0.13, 0.02], th[0], fingers[0][0], fingers[1][0], fingers[2][0], fingers[3][0], [0.12, 0.03]];
+      ctx.fillStyle = rule;
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      palm.forEach(function (q, k) {
+        if (k) ctx.lineTo(X(q), Y(q));
+        else ctx.moveTo(X(q), Y(q));
+      });
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      var paper = css("--paper");
+      function bones(pts, on) {
+        // a background-coloured outline first, so a finger drawn over another reads as in front of it
+        ctx.strokeStyle = paper;
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        pts.forEach(function (q, k) {
+          if (k) ctx.lineTo(X(q), Y(q));
+          else ctx.moveTo(X(q), Y(q));
+        });
+        ctx.stroke();
+        ctx.strokeStyle = on ? sun : ink2;
+        ctx.lineWidth = on ? 2.6 : 2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        pts.forEach(function (q, k) {
+          if (k) ctx.lineTo(X(q), Y(q));
+          else ctx.moveTo(X(q), Y(q));
+        });
+        ctx.stroke();
+        pts.forEach(function (q, k) {
+          ctx.fillStyle = on ? sun : k === 3 ? ink2 : haze;
+          ctx.beginPath();
+          ctx.arc(X(q), Y(q), (k === 3 ? 4 : 3.2) * (1 + 0.6 * (q[2] || 0)), 0, 2 * Math.PI);
+          ctx.fill();
+        });
+      }
+      // palm rays from the wrist to each knuckle
+      ctx.strokeStyle = haze;
+      ctx.lineWidth = 1.4;
+      [th[0]].concat(fingers.map(function (p) {
+        return p[0];
+      })).forEach(function (q) {
+        ctx.beginPath();
+        ctx.moveTo(X(wrist), Y(wrist));
+        ctx.lineTo(X(q), Y(q));
+        ctx.stroke();
+      });
+      // little finger first, so the fingers nearer the viewer in the turned view are drawn on top
+      for (var k = fingers.length - 1; k >= 0; k--) bones(fingers[k], P.active.indexOf(FINGERS[k].name) !== -1);
+      bones(th, P.active.indexOf("thumb") !== -1);
+      ctx.fillStyle = ink2;
+      ctx.beginPath();
+      ctx.arc(X(wrist), Y(wrist), 4, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.font = "13px " + css("--sans");
+      ctx.textBaseline = "top";
+      ctx.textAlign = "left";
+      ctx.fillStyle = ink2;
+      ctx.fillText(P.label, 4, 4);
+    }
+
+    var seg = 0, segStart = 0, current = SEQ[0][0];
+    function frame(now) {
+      if (!segStart) segStart = now;
+      var k = SEQ[seg], from = SEQ[(seg + SEQ.length - 1) % SEQ.length][0];
+      var tt = (now - segStart) / 1000, move = k[1], hold = k[2];
+      var u = Math.min(1, tt / move);
+      current = blend(from, k[0], ease(u));
+      if (tt >= move + hold) {
+        seg = (seg + 1) % SEQ.length;
+        segStart = now;
+      }
+      return current;
+    }
+    resize();
+    var visible = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+      }).observe(canvas);
+    } else visible = true;
+    window.addEventListener("resize", function () {
+      resize();
+      drawPose(current);
+    });
+    themeListeners.push(function () {
+      drawPose(current);
+    });
+    if (reduceMotion) {
+      // still picture: the thumb-to-index touch, which shows the most of the hand's joints
+      drawPose(SEQ[5][0]);
+      return;
+    }
+    var lastNow = 0;
+    (function loop(now) {
+      var on = visible && !document.hidden;
+      // while paused (off screen, or a long gap from a background tab) the sequence clock stops too
+      if (lastNow && segStart && (!on || now - lastNow > 200)) segStart += now - lastNow;
+      lastNow = now;
+      if (on) drawPose(frame(now));
+      requestAnimationFrame(loop);
+    })(performance.now());
+  })();
+
   /* ---------- Pareto front animation ----------
      A population of candidate routes, each scored on two objectives to minimise
      (path length on x, collision risk on y). Over generations the population
