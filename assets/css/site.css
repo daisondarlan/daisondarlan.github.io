@@ -368,6 +368,9 @@ p {
   aspect-ratio: 6 / 5;
   width: 100%;
 }
+.theme-stage.tall {
+  aspect-ratio: 6 / 8;
+}
 .theme-stage canvas {
   position: absolute;
   inset: 0;

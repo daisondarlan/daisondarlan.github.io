@@ -667,8 +667,9 @@
         active: u > 0.5 ? B.active : A.active,
       };
     }
+    var HAND_H = 0.56; // the hand uses the top 56% of the canvas; the game screen sits below
     function drawPose(P) {
-      var S = Hd * 0.8, ox = Wd * 0.47, oy = Hd * 0.94;
+      var hh = Hd * HAND_H, S = hh * 0.92, ox = Wd * 0.47, oy = hh * 0.97;
       var X = function (q) {
         return ox + (q[0] * Math.cos(TURN) + (q[2] || 0) * Math.sin(TURN)) * S;
       };
@@ -751,18 +752,126 @@
       ctx.fillText(P.label, 4, 4);
     }
 
-    var seg = 0, segStart = 0, current = SEQ[0][0];
-    function frame(now) {
-      if (!segStart) segStart = now;
-      var k = SEQ[seg], from = SEQ[(seg + SEQ.length - 1) % SEQ.length][0];
-      var tt = (now - segStart) / 1000, move = k[1], hold = k[2];
-      var u = Math.min(1, tt / move);
-      current = blend(from, k[0], ease(u));
-      if (tt >= move + hold) {
-        seg = (seg + 1) % SEQ.length;
-        segStart = now;
+    // ---- one clock drives both the hand and the game, so a note lands exactly when its movement completes ----
+    var starts = [], PERIOD = 0;
+    SEQ.forEach(function (k) {
+      starts.push(PERIOD);
+      PERIOD += k[1] + k[2];
+    });
+    // game events: the moment each non-rest pose is reached
+    var EVENTS = [];
+    SEQ.forEach(function (k, i) {
+      var P = k[0];
+      if (P === OPEN) return;
+      var kind = P.label === "Fist" ? "fist" : P.label === "Finger spread" ? "spread" : "touch";
+      var lanes = kind === "touch" ? [P.thumbTarget] : [0, 1, 2, 3];
+      EVENTS.push({ t: starts[i] + k[1], kind: kind, lanes: lanes });
+    });
+    function poseAt(tau) {
+      for (var i = SEQ.length - 1; i >= 0; i--) if (tau >= starts[i]) break;
+      var k = SEQ[i], from = SEQ[(i + SEQ.length - 1) % SEQ.length][0];
+      return blend(from, k[0], ease(Math.min(1, (tau - starts[i]) / k[1])));
+    }
+
+    var FALL = 1.5; // seconds a note takes to fall to the hit line
+    var FLASH = 0.45; // seconds a hit stays lit
+    function drawGame(clock) {
+      var tau = clock % PERIOD, loops = Math.floor(clock / PERIOD);
+      var x0 = Wd * 0.08, w = Wd * 0.84, y0 = Hd * 0.6, h = Hd * 0.38;
+      var ink2 = css("--ink-2"), haze = css("--haze"), sun = css("--sun"), rule = css("--rule"), p2 = css("--paper-2"), sans = css("--sans");
+      // screen
+      ctx.fillStyle = p2;
+      ctx.strokeStyle = rule;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x0, y0, w, h, 8);
+      else ctx.rect(x0, y0, w, h);
+      ctx.fill();
+      ctx.stroke();
+      var pad = 10, gx = x0 + pad, gw = w - 2 * pad, laneW = gw / 4, top = y0 + 22, hitY = y0 + h - 24;
+      // lanes and hit line
+      ctx.strokeStyle = rule;
+      for (var l = 1; l < 4; l++) {
+        ctx.beginPath();
+        ctx.moveTo(gx + l * laneW, top);
+        ctx.lineTo(gx + l * laneW, hitY + 6);
+        ctx.stroke();
       }
-      return current;
+      ctx.strokeStyle = ink2;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, hitY);
+      ctx.lineTo(gx + gw, hitY);
+      ctx.stroke();
+      // notes: check each event in this loop and the neighbouring ones
+      var score = loops * EVENTS.length, pop = null;
+      for (var n = 0; n < EVENTS.length; n++) {
+        var ev = EVENTS[n];
+        if (ev.t <= tau) score++;
+        for (var off = -1; off <= 1; off++) {
+          var dt = ev.t + off * PERIOD - tau; // seconds until this note reaches the hit line
+          if (dt > FALL || dt < -FLASH) continue;
+          if (dt >= 0) {
+            var y = hitY - (dt / FALL) * (hitY - top);
+            ctx.fillStyle = haze;
+            if (ev.kind === "fist") {
+              ctx.fillRect(gx + 3, y - 5, gw - 6, 10);
+            } else {
+              ev.lanes.forEach(function (ln) {
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(gx + ln * laneW + 5, y - 5, laneW - 10, 10, 4);
+                else ctx.rect(gx + ln * laneW + 5, y - 5, laneW - 10, 10);
+                ctx.fill();
+              });
+            }
+          } else {
+            // hit: the lanes light up and fade
+            var a = 1 + dt / FLASH;
+            ctx.globalAlpha = a * 0.9;
+            ctx.fillStyle = sun;
+            if (ev.kind === "fist") ctx.fillRect(gx + 3, hitY - 6, gw - 6, 12);
+            else
+              ev.lanes.forEach(function (ln) {
+                ctx.fillRect(gx + ln * laneW + 5, hitY - 6, laneW - 10, 12);
+              });
+            ctx.globalAlpha = a * 0.22;
+            ev.lanes.forEach(function (ln) {
+              ctx.fillRect(gx + ln * laneW + 1, top, laneW - 2, hitY - top);
+            });
+            ctx.globalAlpha = 1;
+            pop = { ev: ev, a: a, rise: -dt };
+          }
+        }
+      }
+      if (pop) {
+        var lx = pop.ev.kind === "touch" ? gx + (pop.ev.lanes[0] + 0.5) * laneW : gx + gw / 2;
+        ctx.globalAlpha = pop.a;
+        ctx.fillStyle = sun;
+        ctx.font = "600 12px " + sans;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("+1", lx, hitY - 10 - pop.rise * 30);
+        ctx.globalAlpha = 1;
+      }
+      // lane names and score
+      ctx.fillStyle = ink2;
+      ctx.font = "11px " + sans;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ["index", "middle", "ring", "little"].forEach(function (nm, ln) {
+        ctx.fillText(nm, gx + (ln + 0.5) * laneW, hitY + 6);
+      });
+      ctx.textAlign = "right";
+      ctx.fillText("score " + score, x0 + w - pad, y0 + 6);
+      ctx.textAlign = "left";
+      ctx.fillText("rhythm game", x0 + pad, y0 + 6);
+    }
+
+    var clock = 0, current = SEQ[0][0];
+    function render() {
+      current = poseAt(clock % PERIOD);
+      drawPose(current);
+      drawGame(clock);
     }
     resize();
     var visible = false;
@@ -773,23 +882,22 @@
     } else visible = true;
     window.addEventListener("resize", function () {
       resize();
-      drawPose(current);
+      render();
     });
-    themeListeners.push(function () {
-      drawPose(current);
-    });
+    themeListeners.push(render);
     if (reduceMotion) {
-      // still picture: the thumb-to-index touch, which shows the most of the hand's joints
-      drawPose(SEQ[5][0]);
+      // still picture: just after the thumb-to-index note is hit
+      clock = EVENTS[2].t + 0.1;
+      render();
       return;
     }
     var lastNow = 0;
     (function loop(now) {
       var on = visible && !document.hidden;
-      // while paused (off screen, or a long gap from a background tab) the sequence clock stops too
-      if (lastNow && segStart && (!on || now - lastNow > 200)) segStart += now - lastNow;
+      // the clock only runs while the figure is on screen; long gaps (a background tab) are skipped
+      if (on && lastNow) clock += Math.min(now - lastNow, 100) / 1000;
       lastNow = now;
-      if (on) drawPose(frame(now));
+      if (on) render();
       requestAnimationFrame(loop);
     })(performance.now());
   })();
