@@ -1,0 +1,477 @@
+[
+  {
+    "key": "darlan2027hermes",
+    "type": "journal",
+    "title": "HERMES: Experience replay and operator plasticity in evolutionary UAV path planning",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Adeyinka Adedigba",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Expert Systems with Applications",
+    "volume": "334",
+    "pages": "134407",
+    "year": 2027,
+    "doi": "10.1016/j.eswa.2026.134407",
+    "url": "https://doi.org/10.1016/j.eswa.2026.134407",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
+    "key": "darlan2026evolutionary",
+    "type": "journal",
+    "title": "Evolutionary algorithm with domain-specific operators for UAV path planning",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Swarm and Evolutionary Computation",
+    "volume": "101",
+    "pages": "102267",
+    "year": 2026,
+    "doi": "10.1016/j.swevo.2025.102267",
+    "url": "https://doi.org/10.1016/j.swevo.2025.102267",
+    "code": "https://github.com/daisondarlan/Heuristic-Driven-Evolutionary-UAV-Path-Planning",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
+    "key": "kundu2026a3fus",
+    "type": "journal",
+    "title": "A3FUS-Net: Towards automated Renal Cell Carcinoma grading system via advanced adaptive attention mechanism aided deep learning fusion",
+    "authors": [
+      "Shreyan Kundu",
+      "Souradeep Mukhopadhyay",
+      "Semanti Das",
+      "Biswadip Basu Mallik",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Computers and Electrical Engineering",
+    "volume": "137",
+    "pages": "111193",
+    "year": 2026,
+    "doi": "10.1016/j.compeleceng.2026.111193",
+    "url": "https://doi.org/10.1016/j.compeleceng.2026.111193",
+    "code": "",
+    "topics": [
+      "health",
+      "perception"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "ajani2026dynamic",
+    "type": "journal",
+    "title": "Dynamic hand exercise recognition for game-based finger rehabilitation",
+    "authors": [
+      "Oladayo S Ajani",
+      "Daison Darlan",
+      "Esther Aboyeji",
+      "Kalyana C Veluvolu",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Scientific Reports",
+    "volume": "",
+    "pages": "",
+    "year": 2026,
+    "doi": "10.1038/s41598-026-42693-8",
+    "url": "https://doi.org/10.1038/s41598-026-42693-8",
+    "code": "",
+    "topics": [
+      "health",
+      "perception"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "kundu2026negative",
+    "type": "conference",
+    "title": "Is negative correlation learning a solution for cross domain colon polyp segmentation?",
+    "authors": [
+      "Shreyan Kundu",
+      "Souradeep Mukhopadhyay",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Eighteenth International Conference on Machine Vision (ICMV 2025)",
+    "volume": "14114",
+    "pages": "118–125",
+    "year": 2026,
+    "doi": "10.1117/12.3097282",
+    "url": "https://doi.org/10.1117/12.3097282",
+    "code": "",
+    "topics": [
+      "health",
+      "perception"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "verma2026multi",
+    "type": "journal",
+    "title": "Multi-Objective Optimization of Large Language Model Summaries for Clinical Text Narratives",
+    "authors": [
+      "Deepika Verma",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "IEEE Access",
+    "volume": "",
+    "pages": "",
+    "year": 2026,
+    "doi": "10.1109/access.2026.3656535",
+    "url": "https://doi.org/10.1109/access.2026.3656535",
+    "code": "",
+    "topics": [
+      "optimization",
+      "health"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "fenyom2026lightweight",
+    "type": "journal",
+    "title": "Lightweight webcam-based eye tracking system for large display screens",
+    "authors": [
+      "Ivan Fenyom",
+      "Adeyinka Adedigba",
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Rammohan Mallipeddi",
+      "Hwang Jae Joon"
+    ],
+    "venue": "Multimedia Tools and Applications",
+    "volume": "85",
+    "pages": "12",
+    "year": 2026,
+    "doi": "10.1007/s11042-026-21208-7",
+    "url": "https://doi.org/10.1007/s11042-026-21208-7",
+    "code": "https://github.com/daisondarlan/Lightweight-Webcam-Eye-Tracking",
+    "topics": [
+      "perception"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "darlan2025multi",
+    "type": "journal",
+    "title": "A multi-objective benchmark for UAV path planning with baseline results",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Anand Paul",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Swarm and Evolutionary Computation",
+    "volume": "96",
+    "pages": "101968",
+    "year": 2025,
+    "doi": "10.1016/j.swevo.2025.101968",
+    "url": "https://doi.org/10.1016/j.swevo.2025.101968",
+    "code": "https://github.com/daisondarlan/UAV-Path-Planning-Benchmark",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
+    "key": "darlan2025smartberry",
+    "type": "journal",
+    "title": "SmartBerry for AI-based growth stage classification and precision nutrition management in strawberry cultivation",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Joon Woo An",
+      "Nan Yeon Bae",
+      "Bram Lee",
+      "Tusan Park",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Scientific Reports",
+    "volume": "15",
+    "pages": "14019",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-97168-z",
+    "url": "https://doi.org/10.1038/s41598-025-97168-z",
+    "code": "",
+    "topics": [
+      "perception"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
+    "key": "ajani2025prediction",
+    "type": "journal",
+    "title": "Prediction-guided multi-objective reinforcement learning with corner solution search",
+    "authors": [
+      "Oladayo S Ajani",
+      "Ivan Fenyom",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Computers and Electrical Engineering",
+    "volume": "122",
+    "pages": "109964",
+    "year": 2025,
+    "doi": "10.1016/j.compeleceng.2024.109964",
+    "url": "https://doi.org/10.1016/j.compeleceng.2024.109964",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "verma2025progressive",
+    "type": "conference",
+    "title": "Progressive Vocabulary Learning via Pareto-Optimal Clustering",
+    "authors": [
+      "Deepika Verma",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "2025 16th International Conference on Information and Communication Technology Convergence (ICTC)",
+    "volume": "",
+    "pages": "213–218",
+    "year": 2025,
+    "doi": "10.1109/ictc66702.2025.11387959",
+    "url": "https://doi.org/10.1109/ictc66702.2025.11387959",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "kundu2025aura",
+    "type": "conference",
+    "title": "AURA-Net: Adaptive Uncertainty-Weighted Ranking and Attention-Driven Network for Generalized Colon Polyp Segmentation",
+    "authors": [
+      "Shreyan Kundu",
+      "Souradeep Mukhopadhyay",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Pacific Rim International Conference on Artificial Intelligence (PRICAI)",
+    "volume": "",
+    "pages": "20–35",
+    "year": 2025,
+    "doi": "10.1007/978-981-95-7084-3_2",
+    "url": "https://doi.org/10.1007/978-981-95-7084-3_2",
+    "code": "",
+    "topics": [
+      "health",
+      "perception"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "ajani2024deep",
+    "type": "journal",
+    "title": "Deep reinforcement learning as multiobjective optimization benchmarks: Problem formulation and performance assessment",
+    "authors": [
+      "Oladayo S Ajani",
+      "Dzeuban Fenyom Ivan",
+      "Daison Darlan",
+      "Ponnuthurai N Suganthan",
+      "Kaizhou Gao",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Swarm and Evolutionary Computation",
+    "volume": "90",
+    "pages": "101692",
+    "year": 2024,
+    "doi": "10.1016/j.swevo.2024.101692",
+    "url": "https://doi.org/10.1016/j.swevo.2024.101692",
+    "code": "https://github.com/daisondarlan/RLXBench",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "ajani2024multi",
+    "type": "journal",
+    "title": "Multi-indicator based multi-objective evolutionary algorithm with application to neural architecture search",
+    "authors": [
+      "Oladayo S Ajani",
+      "Daison Darlan",
+      "Dzeuban Fenyom Ivan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "International Journal of Machine Learning and Cybernetics",
+    "volume": "15",
+    "pages": "6049–6060",
+    "year": 2024,
+    "doi": "10.1007/s13042-024-02300-6",
+    "url": "https://doi.org/10.1007/s13042-024-02300-6",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "ivan2024priority",
+    "type": "journal",
+    "title": "Priority-Encoder Ensemble for Speech Recognition",
+    "authors": [
+      "Dzeuban Fenyom Ivan",
+      "Daison Darlan",
+      "Adeyinka Adedigba",
+      "Oladayo S Ajani",
+      "Rammohan Mallipeddi",
+      "Hwang Jae Joo"
+    ],
+    "venue": "IEEE Access",
+    "volume": "",
+    "pages": "",
+    "year": 2024,
+    "doi": "10.1109/access.2024.3454221",
+    "url": "https://doi.org/10.1109/access.2024.3454221",
+    "code": "",
+    "topics": [
+      "perception"
+    ],
+    "firstAuthor": true,
+    "coFirst": true
+  },
+  {
+    "key": "vats2024eeg",
+    "type": "conference",
+    "title": "EEG-Based Emotion Classification Through Multi-Objective Hyperparameter Search",
+    "authors": [
+      "Vaishnavi Vats",
+      "Ivan Fenyom",
+      "Oladayo S Ajani",
+      "Daison Darlan",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "International Conference on Computing, Intelligence and Data Analytics (ICCIDA)",
+    "volume": "",
+    "pages": "383–395",
+    "year": 2024,
+    "doi": "10.1007/978-981-96-0451-7_28",
+    "url": "https://doi.org/10.1007/978-981-96-0451-7_28",
+    "code": "",
+    "topics": [
+      "optimization",
+      "health"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "aboyeji2024benchmarking",
+    "type": "conference",
+    "title": "Benchmarking Covariance Matrix Evolution Strategies on Autonomous Parking Navigation",
+    "authors": [
+      "Esther Aboyeji",
+      "Daison Darlan",
+      "Oladayo Solomon Ajani",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "Lecture Notes on Data Engineering and Communications Technologies",
+    "volume": "",
+    "pages": "25–38",
+    "year": 2024,
+    "doi": "10.1007/978-981-96-0451-7_2",
+    "url": "https://doi.org/10.1007/978-981-96-0451-7_2",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "usigbe2023animal",
+    "type": "conference",
+    "title": "Animal feed optimization under price fluctuations using evolutionary algorithms",
+    "authors": [
+      "Member Joy Usigbe",
+      "Daison Darlan",
+      "Daniel Dooyum Uyeh",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "2023 14th International Conference on Information and Communication Technology Convergence (ICTC)",
+    "volume": "",
+    "pages": "190–192",
+    "year": 2023,
+    "doi": "10.1109/ictc58733.2023.10393678",
+    "url": "https://doi.org/10.1109/ictc58733.2023.10393678",
+    "code": "",
+    "topics": [
+      "optimization"
+    ],
+    "firstAuthor": false,
+    "coFirst": false
+  },
+  {
+    "key": "darlan2023recognizing",
+    "type": "conference",
+    "title": "Recognizing social touch gestures using optimized class-weighted CNN-LSTM networks",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Victor Parque",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "2023 32nd IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)",
+    "volume": "",
+    "pages": "2024–2029",
+    "year": 2023,
+    "doi": "10.1109/RO-MAN57019.2023.10309595",
+    "url": "https://doi.org/10.1109/RO-MAN57019.2023.10309595",
+    "code": "",
+    "topics": [
+      "perception"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  },
+  {
+    "key": "darlan2023lunar",
+    "type": "conference",
+    "title": "Lunar Landing Site Selection using Machine Learning",
+    "authors": [
+      "Daison Darlan",
+      "Oladayo S Ajani",
+      "Rammohan Mallipeddi"
+    ],
+    "venue": "2023 International Conference on Machine Intelligence for GeoAnalytics and Remote Sensing (MIGARS)",
+    "volume": "",
+    "pages": "1–4",
+    "year": 2023,
+    "doi": "10.1109/migars57353.2023.10064571",
+    "url": "https://doi.org/10.1109/migars57353.2023.10064571",
+    "code": "",
+    "topics": [
+      "perception"
+    ],
+    "firstAuthor": true,
+    "coFirst": false
+  }
+]
