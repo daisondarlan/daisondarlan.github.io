@@ -453,6 +453,61 @@ p {
   padding-block: var(--section);
   border-top: 1px solid var(--rule);
 }
+/* ---------- What's new: announcement under the hero, and recent news items ---------- */
+
+.latest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.75rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--sun) 40%, var(--rule));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sun) 7%, var(--paper));
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-decoration: none;
+  max-width: 100%;
+}
+.latest:hover {
+  border-color: var(--sun);
+  background: color-mix(in srgb, var(--sun) 12%, var(--paper));
+}
+.latest-tag,
+.news-tag {
+  flex: none;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.latest-text {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--sun) 50%, transparent);
+  text-underline-offset: 0.2em;
+}
+.news-list > li.is-new {
+  background: color-mix(in srgb, var(--sun) 6%, transparent);
+  box-shadow: inset 3px 0 0 var(--sun);
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+.news-tag {
+  display: table;
+  margin-top: 0.45rem;
+}
+@media (max-width: 560px) {
+  .latest {
+    border-radius: 14px;
+    align-items: flex-start;
+  }
+}
+
 .news-list {
   list-style: none;
   margin: 0;

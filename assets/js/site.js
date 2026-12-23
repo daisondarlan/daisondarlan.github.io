@@ -56,6 +56,28 @@
     });
   }
 
+  /* ---------- Highlight what is new ----------
+     News items dated within the last 45 days get a "New" tag; the announcement under the hero
+     disappears after its data-until date. Both expire on their own. */
+  (function newest() {
+    var now = new Date(), DAY = 86400000;
+    Array.prototype.forEach.call(document.querySelectorAll(".news-list li[data-date]"), function (li) {
+      var d = new Date(li.getAttribute("data-date") + "T00:00:00");
+      if (now - d < 45 * DAY && now >= d) {
+        li.classList.add("is-new");
+        var when = li.querySelector(".when");
+        if (when) {
+          var tag = document.createElement("span");
+          tag.className = "news-tag";
+          tag.textContent = "New";
+          when.appendChild(tag);
+        }
+      }
+    });
+    var latest = document.querySelector(".latest[data-until]");
+    if (latest && now > new Date(latest.getAttribute("data-until") + "T23:59:59")) latest.remove();
+  })();
+
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
